@@ -10,6 +10,8 @@
     <div class="container">
         <h1>Meine Kontaktliste</h1>
 
+        <input type="text" id="suche" placeholder="Kontakte suchen...">
+
         <form id="kontakt-form">
             <input type="text" id="name" placeholder="Name eingeben" required>
             <input type="email" id="email" placeholder="E-Mail eingeben" required>
@@ -17,9 +19,7 @@
             <button type="submit">Kontakt hinzufügen</button>
         </form>
 
-        <div id="kontakt-liste">
-            <!-- Kontakte werden hier angezeigt -->
-        </div>
+        <div id="kontakt-liste"></div>
     </div>
 
     <script src="script.js"></script>
