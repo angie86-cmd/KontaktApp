@@ -1,20 +1,19 @@
-// Kontaktliste Array zum Speichern der Kontakte
 let kontakte = [];
 
-// DOM Elemente
 const form = document.getElementById('kontakt-form');
 const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
 const telefonInput = document.getElementById('telefon');
 const kontaktListe = document.getElementById('kontakt-liste');
+const sucheInput = document.getElementById('suche');
 
-// Event Listener für das Formular
 form.addEventListener('submit', function(e) {
     e.preventDefault();
     kontaktHinzufuegen();
 });
 
-// Funktion zum Hinzufügen eines Kontakts
+sucheInput.addEventListener('input', kontakteFiltern);
+
 function kontaktHinzufuegen() {
     const neuerKontakt = {
         id: Date.now(),
@@ -24,37 +23,36 @@ function kontaktHinzufuegen() {
     };
 
     kontakte.push(neuerKontakt);
-    formularLeeren();
-    kontakteAnzeigen();
+
+    form.reset();
+    kontakteAnzeigen(kontakte);
 }
 
-// Funktion zum Leeren des Formulars
-function formularLeeren() {
-    nameInput.value = '';
-    emailInput.value = '';
-    telefonInput.value = '';
-}
-
-// Funktion zur Anzeige aller Kontakte
-function kontakteAnzeigen() {
+function kontakteAnzeigen(liste) {
     kontaktListe.innerHTML = '';
 
-    kontakte.forEach(function(kontakt) {
+    liste.forEach(function(kontakt) {
         const kontaktDiv = document.createElement('div');
+
         kontaktDiv.className = 'kontakt-item';
+
         kontaktDiv.innerHTML = `
-          <h3>${kontakt.name}</h3>
-          <p>E-Mail: ${kontakt.email}</p>
-          <p>Telefon: ${kontakt.telefon}</p>
-          <button onclick="kontaktLoeschen(${kontakt.id})">Löschen</button>
+            <h3>${kontakt.name}</h3>
+            <p>${kontakt.email}</p>
+            <p>${kontakt.telefon}</p>
         `;
 
         kontaktListe.appendChild(kontaktDiv);
     });
 }
 
-// Funktion zum Löschen eines Kontakts
-function kontaktLoeschen(id) {
-    kontakte = kontakte.filter(kontakt => kontakt.id !== id);
-    kontakteAnzeigen();
+function kontakteFiltern() {
+    const suchbegriff = sucheInput.value.toLowerCase();
+
+    const gefilterteKontakte = kontakte.filter(kontakt =>
+        kontakt.name.toLowerCase().includes(suchbegriff) ||
+        kontakt.email.toLowerCase().includes(suchbegriff)
+    );
+
+    kontakteAnzeigen(gefilterteKontakte);
 }
